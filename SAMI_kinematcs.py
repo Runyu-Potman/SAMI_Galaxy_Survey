@@ -322,6 +322,7 @@ if __name__ == '__main__':
     # 9239900248 stellar quality cut.
     quality_cut_stellar_velocity_map_csv(star_vel_9239900248, star_sig_9239900248, star_output_file_9239900248, pixel_to_arc = True)
     #-------------------------------------------------------------------------------------------------
+    '''
     # this is for plotting the photometric pa (isophotes makes the KDC less obvious, so we use a single line instead).
     import mgefit as mge
     from astropy.io import fits
