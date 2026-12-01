@@ -336,7 +336,7 @@ if __name__ == '__main__':
     plt.clf()
     f = mge.find_galaxy(img = flux_map, level = 0.008, plot = True)
     plt.pause(1)
-
+    '''
     #------------------------------------------------------------------------------------------------
     # the total plot.
     fig, axs = plt.subplots(6, 3, figsize = (10, 18))
