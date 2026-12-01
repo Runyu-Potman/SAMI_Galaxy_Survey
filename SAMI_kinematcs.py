@@ -322,6 +322,21 @@ if __name__ == '__main__':
     # 9239900248 stellar quality cut.
     quality_cut_stellar_velocity_map_csv(star_vel_9239900248, star_sig_9239900248, star_output_file_9239900248, pixel_to_arc = True)
     #-------------------------------------------------------------------------------------------------
+    # this is for plotting the photometric pa (isophotes makes the KDC less obvious, so we use a single line instead).
+    import mgefit as mge
+    from astropy.io import fits
+    # use the find_galaxy function.
+    vel_fits_path = star_vel_9239900248
+
+    with fits.open(vel_fits_path) as vel_map:
+        flux_map = vel_map[2].data
+        flux_map = np.ma.masked_invalid(flux_map)
+
+    plt.clf()
+    f = mge.find_galaxy(img = flux_map, level = 0.008, plot = True)
+    plt.pause(1)
+
+    #------------------------------------------------------------------------------------------------
     # the total plot.
     fig, axs = plt.subplots(6, 3, figsize = (10, 18))
     # introduce a new colormap consistent with DYNAMITE.
