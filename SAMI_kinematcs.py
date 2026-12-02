@@ -9,7 +9,7 @@ import cmasher as cmr
 from astropy.io import fits
 from scipy.ndimage import gaussian_filter
 #------------------------------------------------------------------
-def get_contours(fits_path, smooth = 1, n_levels = 4):
+def get_contours(fits_path, smooth = 2, n_levels = 3):
 
     # Read the flux map.
     img = np.squeeze(fits.getdata(fits_path, ext = 2)).astype(float)
