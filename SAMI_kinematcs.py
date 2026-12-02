@@ -201,7 +201,7 @@ def plot_vel_or_sig(csv_path, cmap = 'RdBu_r', cbar_label = r'km s$^{-1}$', valu
             x2 = x0 - ll * np.cos(PA_rad)
             y2 = y0 - ll * np.sin(PA_rad)
 
-            ax.plot([x1, x2], [y1, y2], color = 'limegreen', lw = 2, linestyle = ls)
+            ax.plot([x1, x2], [y1, y2], color = 'black', lw = 1.0, linestyle = ls, alpha = 0.5)
 
     if plot_psf:
         radius = psffwhm / 2
