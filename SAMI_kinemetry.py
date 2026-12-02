@@ -328,7 +328,7 @@ def pa_and_k1_plot(k, axs, ypa_lim, ypa_tick, yk1_lim, yk1_tick, x_lim, x_tick,
     - k_extra: an extra kinemetry run focusing on the velocity field outside a specific radius of r_extra.
     - r_extra: when k_extra is not None, replace the k.pa and k.er_pa with the corresponding values
                given by k_extra when k.rad > r_extra. r_extra is in the unit of pixel.
-
+    - kpc_scale: physical scale in kpc per arcsec for each galaxy (for plotting the kpc axis).
     Returns:
     - None
 
