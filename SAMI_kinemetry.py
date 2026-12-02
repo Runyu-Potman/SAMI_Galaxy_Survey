@@ -441,6 +441,7 @@ def pa_and_k1_plot(k, axs, ypa_lim, ypa_tick, yk1_lim, yk1_tick, x_lim, x_tick,
         )
 
         ax_top.set_xlabel(r'$r$ (kpc)', fontsize=14)
+        ax_top.xaxis.set_major_locator(MaxNLocator(nbins=4, min_n_ticks=3))
         ax_top.tick_params(axis='x', which='major',
                            labelsize=14, length=4,
                            width=1, direction='in')
