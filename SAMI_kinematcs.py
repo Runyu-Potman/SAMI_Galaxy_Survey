@@ -408,7 +408,7 @@ if __name__ == '__main__':
 
     # 7969 kinematics.
     plot_vel_or_sig(csv_path = star_output_file_7969, value_type = 'vel', ax = axs[0, 1], cmap = vel_cmap_7969, cbar_label= r'$V_{\bigstar}$ (km s$^{-1}$)', plot_psf = True, fontsize = 12, psffwhm = 1.561, vmin = -80, vmax = 80, x_label = False, PAs = [153.8], line_length = 6)
-    plot_vel_or_sig(csv_path = star_output_file_7969, value_type = 'sig', ax = axs[0, 2], cmap = sig_cmap, cbar_label = r'$\sigma_{\bigstar}$ (km s$^{-1}$)', plot_psf = True, fontsize = 12, psffwhm = 1.561, vmin = 145, vmax = 305, x_label = False, PAs = [153.8], line_length = 6)
+    plot_vel_or_sig(csv_path = star_output_file_7969, value_type = 'sig', ax = axs[0, 2], cmap = sig_cmap, cbar_label = r'$\sigma_{\bigstar}$ (km s$^{-1}$)', plot_psf = True, fontsize = 12, psffwhm = 1.561, vmin = 145, vmax = 305, x_label = False, PAs = [153.8], line_length = 6, fits_path = star_vel_7969)
     axs[0, 1].set_title('Stellar Velocity', fontsize = 12, pad = 8)
     axs[0, 2].set_title('Stellar Velocity Dispersion', fontsize = 12, pad = 8)
 
