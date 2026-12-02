@@ -9,6 +9,32 @@ import cmasher as cmr
 from astropy.io import fits
 from scipy.ndimage import gaussian_filter
 #------------------------------------------------------------------
+def get_contours(fits_path, smooth = 1, n_levels = 4):
+
+    # Read the flux map.
+    img = np.squeeze(fits.getdata(fits_path, ext = 2)).astype(float)
+
+    # Smooth the flux map while accounting for invalid pixels.
+    valid = np.isfinite(img) & (img > 0)
+    flux = gaussian_filter(np.where(valid, img, 0), smooth)
+    weight = gaussian_filter(valid.astype(float), smooth)
+
+    img = np.divide(flux, weight,
+                    out = np.full_like(flux, np.nan),
+                    where = weight > 0.5)
+
+    img[~valid] = np.nan
+    img = np.log10(img)
+
+    levels = np.linspace(
+        np.nanpercentile(img, 80),
+        np.nanpercentile(img, 99),
+        n_levels
+    )
+
+    return img, levels
+
+#-----------------------------------------------------------------
 def plot_vel_or_sig(csv_path, cmap = 'RdBu_r', cbar_label = r'km s$^{-1}$', value_type = 'vel',
                     show_colorbar = True, fontsize = 12, bar_fraction = 0.0467, bar_pad = 0.02, label_pad = 0.85,
                     ax = None, vmin = None, vmax = None, title = None, csv_path_uncut = None,
