@@ -68,6 +68,7 @@ def plot_vel_or_sig(csv_path, cmap = 'RdBu_r', cbar_label = r'km s$^{-1}$', valu
     - psffwhm: psf value in arcsec.
     - text_ul: text to use for PAs.
     - galaxy_name: name of the galaxy which would be set as the y label.
+    - fits_path: path to FITS file to use for plotting isophotes.
 
     Returns:
     - ax: the axis used for plotting
