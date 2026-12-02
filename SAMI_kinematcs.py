@@ -116,6 +116,24 @@ def plot_vel_or_sig(csv_path, cmap = 'RdBu_r', cbar_label = r'km s$^{-1}$', valu
         extent = [x_values.min(), x_values.max(), y_values.min(), y_values.max()]
     )
 
+    # Plot isophotes only on the sigma map.
+    if value_type == 'sig' and fits_path is not None:
+
+        img, levels = get_contours(fits_path)
+
+        ny, nx = img.shape
+        x = (np.arange(nx) - (nx - 1) / 2) * 0.5
+        y = (np.arange(ny) - (ny - 1) / 2) * 0.5
+
+        ax.contour(
+            x, y, img,
+            levels = levels,
+            colors = 'black',
+            linewidths = 0.8,
+            linestyles = 'solid',
+            alpha = 0.5
+        )
+
     # tick setting.
     # set fixed axis limits (-12.5 to 12.5 arcsec).
     ax.set_xlim([-12.5, 12.5])
