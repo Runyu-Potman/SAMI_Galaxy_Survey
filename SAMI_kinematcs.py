@@ -6,6 +6,8 @@ from SAMI_stellar_velocity_quality_cut_functions import quality_cut_stellar_velo
 import matplotlib.patches as patches
 from PIL import Image
 import cmasher as cmr
+from astropy.io import fits
+from scipy.ndimage import gaussian_filter
 #------------------------------------------------------------------
 def plot_vel_or_sig(csv_path, cmap = 'RdBu_r', cbar_label = r'km s$^{-1}$', value_type = 'vel',
                     show_colorbar = True, fontsize = 12, bar_fraction = 0.0467, bar_pad = 0.02, label_pad = 0.85,
