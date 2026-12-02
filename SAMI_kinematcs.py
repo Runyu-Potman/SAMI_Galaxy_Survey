@@ -129,7 +129,7 @@ def plot_vel_or_sig(csv_path, cmap = 'RdBu_r', cbar_label = r'km s$^{-1}$', valu
             x, y, img,
             levels = levels,
             colors = 'black',
-            linewidths = 0.8,
+            linewidths = 1.0,
             linestyles = 'solid',
             alpha = 0.5
         )
