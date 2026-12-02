@@ -432,6 +432,23 @@ def pa_and_k1_plot(k, axs, ypa_lim, ypa_tick, yk1_lim, yk1_tick, x_lim, x_tick,
     axs[1].yaxis.set_minor_locator(AutoMinorLocator())
     axs[1].tick_params(axis = 'both', which = 'minor', length = 2, width = 1, direction = 'in')
 
+    # Add the top x-axis in kpc.
+    if kpc_scale is not None:
+        ax_top = axs[0].secondary_xaxis(
+            'top',
+            functions=(lambda x: x * kpc_scale,
+                       lambda x: x / kpc_scale)
+        )
+
+        ax_top.set_xlabel(r'$r$ (kpc)', fontsize=14)
+        ax_top.tick_params(axis='x', which='major',
+                           labelsize=14, length=4,
+                           width=1, direction='in')
+
+        ax_top.xaxis.set_minor_locator(AutoMinorLocator())
+        ax_top.tick_params(axis='x', which='minor',
+                           length=2, width=1, direction='in')
+
     axs[0].set_box_aspect(1)
     axs[1].set_box_aspect(1)
 #--------------------------------------------------------------------------------
