@@ -27,7 +27,7 @@ def get_contours(fits_path, smooth = 2, n_levels = 3):
     img = np.log10(img)
 
     levels = np.linspace(
-        np.nanpercentile(img, 80),
+        np.nanpercentile(img, 70),
         np.nanpercentile(img, 99),
         n_levels
     )
