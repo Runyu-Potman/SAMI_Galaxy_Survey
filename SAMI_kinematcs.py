@@ -461,7 +461,7 @@ if __name__ == '__main__':
 
     # 9239900248 kinematics.
     plot_vel_or_sig(csv_path = star_output_file_9239900248, value_type = 'vel', ax = axs[5, 1], cmap = vel_cmap_9239900248, cbar_label = r'$V_{\bigstar}$ (km s$^{-1}$)', plot_psf = True, fontsize = 12, psffwhm = 2.118, vmin = -200, vmax = 200, PAs = [33], line_length = 10)
-    plot_vel_or_sig(csv_path = star_output_file_9239900248, value_type = 'sig', ax = axs[5, 2], cmap = sig_cmap_9239900248, cbar_label = r'$\sigma_{\bigstar}$ (km s$^{-1}$)', plot_psf = True, fontsize = 12, psffwhm = 2.118, vmin = 45, vmax = 205, PAs = [33], line_length = 10)
+    plot_vel_or_sig(csv_path = star_output_file_9239900248, value_type = 'sig', ax = axs[5, 2], cmap = sig_cmap_9239900248, cbar_label = r'$\sigma_{\bigstar}$ (km s$^{-1}$)', plot_psf = True, fontsize = 12, psffwhm = 2.118, vmin = 45, vmax = 205, PAs = [33], line_length = 10, fits_path = star_vel_9239900248)
     #---------------------------------------------------------------------------------------------
     # same axis ratio.
     axs[0, 0].set_box_aspect(1)
