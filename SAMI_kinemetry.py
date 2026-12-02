@@ -8,7 +8,7 @@ import matplotlib as mpl
 mpl.rcParams['xtick.direction'] = 'in'
 mpl.rcParams['ytick.direction'] = 'in'
 from kinemetry import kinemetry
-from matplotlib.ticker import AutoMinorLocator
+from matplotlib.ticker import AutoMinorLocator, MaxNLocator
 from pafit.fit_kinematic_pa import fit_kinematic_pa
 #------------------------------------------------------------
 def plot_kinemetry_profiles_velocity(k, fitcentre=False, name=None):
