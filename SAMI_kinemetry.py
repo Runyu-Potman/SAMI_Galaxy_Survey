@@ -389,7 +389,7 @@ def pa_and_k1_plot(k, axs, ypa_lim, ypa_tick, yk1_lim, yk1_tick, x_lim, x_tick,
     axs[0].axhline(y = pa1, color = 'grey', linestyle = 'dotted', linewidth = 1, zorder = 2)
     axs[0].axhline(y = pa2, color = 'grey', linestyle = 'dotted', linewidth = 1, zorder = 2)
     # one solid line indicating the photometric PA.
-    axs[0].axhline(y = pa3, color = 'orange', linestyle = 'solid', linewidth = 1)
+    axs[0].axhline(y = pa3, color = '#87CEFA', linestyle = 'solid', linewidth = 2, alpha = 0.5, zorder = 1)
 
     # If errors provided, draw shaded ±err bands (use x_lim to create x-range).
     xs = np.linspace(x_lim[0], x_lim[1], 1000)
