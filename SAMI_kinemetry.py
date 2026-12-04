@@ -296,7 +296,7 @@ def plot_kinemetry_maps(xbin, ybin, velbin, k, sigma=False):
 
 #---------------------------------------------------------------
 def pa_and_k1_plot(k, axs, ypa_lim, ypa_tick, yk1_lim, yk1_tick, x_lim, x_tick,
-                   pa1, pa2, counter_rotating = False, label_pad = None,
+                   pa1, pa2, pa3, counter_rotating = False, label_pad = None,
                    pa1_err = None, pa2_err = None, k_extra = None, r_extra = None, y_label = False, kpc_scale = None):
     '''
     After running kinemetry, plot the k1 and PA radial profile, also use pa1 and pa2 to represent the mean PA within
