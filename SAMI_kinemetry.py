@@ -741,7 +741,7 @@ k_9239900248_extra = kinemetry(xbin = xbin, ybin = ybin, moment = velbin, error 
 #plt.show()
 
 pa_and_k1_plot(k_9239900248, axs = axs[:, 5], ypa_lim = [-180, 60], ypa_tick = (-180, 65, 40), yk1_lim = [0, 120], yk1_tick = (0, 120, 20),
-               x_lim = [0, 6.5], x_tick = (0, 6.5, 1), pa1 = np.mean(k_9239900248.pa[:4]), pa2 = np.mean(k_9239900248_extra.pa[-6:]),
+               x_lim = [0, 6.5], x_tick = (0, 6.5, 1), pa1 = np.mean(k_9239900248.pa[:4]), pa2 = np.mean(k_9239900248_extra.pa[-6:]), pa3 = 33,
                label_pad = 0,
                k_extra = k_9239900248_extra, r_extra = 5, kpc_scale = 1.213)
 
