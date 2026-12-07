@@ -374,7 +374,7 @@ if __name__ == '__main__':
     import mgefit as mge
     from astropy.io import fits
     # use the find_galaxy function.
-    vel_fits_path = star_vel_9239900248
+    vel_fits_path = star_vel_7969
 
     with fits.open(vel_fits_path) as vel_map:
         flux_map = vel_map[2].data
