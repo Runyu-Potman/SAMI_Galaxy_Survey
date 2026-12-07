@@ -389,8 +389,8 @@ if __name__ == '__main__':
     import mgefit as mge
     from astropy.io import fits
 
-    vel_fits_path = star_vel_7969
-    level = 0.007
+    vel_fits_path = star_vel_9239900248
+    level = 0.008
 
     with fits.open(vel_fits_path) as vel_map:
         flux_map = vel_map[2].data.astype(float)
