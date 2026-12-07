@@ -384,6 +384,56 @@ if __name__ == '__main__':
     f = mge.find_galaxy(img = flux_map, level = 0.008, plot = True)
     plt.pause(1)
     '''
+
+    # this version accounts for one sigma uncertainty using Monte Carlo.
+    import mgefit as mge
+    from astropy.io import fits
+
+    vel_fits_path = star_vel_7969
+    level = 0.007
+
+    with fits.open(vel_fits_path) as vel_map:
+        flux_map = vel_map[2].data.astype(float)
+        flux_err = vel_map[3].data.astype(float)
+
+    # Mask invalid pixels.
+    mask = (~np.isfinite(flux_map) |
+            ~np.isfinite(flux_err) |
+            (flux_err < 0))
+
+    flux_map = np.ma.array(flux_map, mask=mask)
+
+    # Measure the original photometric PA.
+    plt.clf()
+    f = mge.find_galaxy(img=flux_map, level=level, plot=True)
+    pa = f.pa
+
+    # Monte Carlo simulations.
+    n_mc = 100
+    pa_mc = np.zeros(n_mc)
+    rng = np.random.default_rng(42)
+
+    for i in range(n_mc):
+        # Perturb the flux map using the flux uncertainty.
+        noise = rng.normal(0, np.where(mask, 0, flux_err))
+        flux_mc = flux_map + noise
+
+        # Measure the photometric PA.
+        f_mc = mge.find_galaxy(img=flux_mc, level=level,
+                               plot=True)
+
+        pa_mc[i] = f_mc.pa
+
+    # Account for the 180-degree ambiguity.
+    pa_diff = (pa_mc - pa + 90) % 180 - 90
+
+    # Calculate the 1-sigma uncertainty.
+    pa_err = np.std(pa_diff, ddof=1)
+
+    print(f'Photometric PA = {pa:.2f} +/- {pa_err:.2f} deg')
+
+    plt.show()
+
     #------------------------------------------------------------------------------------------------
     # the total plot.
     fig, axs = plt.subplots(6, 3, figsize = (10, 18))
