@@ -428,7 +428,7 @@ if __name__ == '__main__':
     pa_diff = (pa_mc - pa + 90) % 180 - 90
 
     # Calculate the 1-sigma uncertainty.
-    pa_err = np.std(pa_diff, ddof=1)
+    pa_err = np.std(pa_diff)
 
     print(f'Photometric PA = {pa:.2f} +/- {pa_err:.2f} deg')
 
