@@ -620,9 +620,9 @@ k_227266 = kinemetry(xbin = xbin, ybin = ybin, moment = velbin, error = er_velbi
 #plot_kinemetry_maps(xbin, ybin, velbin, k_227266)
 #plt.show()
 
-pa_and_k1_plot(k_227266, axs = axs[:, 2], ypa_lim = [0, 200], ypa_tick = (0, 205, 50), yk1_lim = [0, 25], yk1_tick = (0, 25, 5),
-               x_lim = [0, 7.5], x_tick = (0, 7.5, 1), pa1 = np.mean(k_227266.pa[:5]), pa2 = np.mean(k_227266.pa[-6:]), pa3 = 53.6,
-               label_pad = 0, kpc_scale = 0.504)
+pa_and_k1_plot(k_227266, axs = axs[:, 2], ypa_lim = [0, 250], ypa_tick = (0, 255, 50), yk1_lim = [0, 25], yk1_tick = (0, 25, 5),
+               x_lim = [0, 7.5], x_tick = (0, 7.5, 1), pa1 = np.mean(k_227266.pa[:5]), pa2 = np.mean(k_227266.pa[-6:]), pa3 = 53.61, pa4 = 233.61,
+               label_pad = 0, kpc_scale = 0.504, pa3_err = 2.82)
 
 print('227266 pa:', np.mean(k_227266.pa[:5]), np.mean(k_227266.pa[-6:]))
 
